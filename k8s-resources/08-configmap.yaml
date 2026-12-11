@@ -6,4 +6,4 @@ data:
   course: kubernetes
   trainer: sivakumar
   duration: 15hrs
-  is_live: yes
+  is_live: "yes"
