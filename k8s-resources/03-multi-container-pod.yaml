@@ -1,0 +1,13 @@
+apiversion: v1
+kind: pod
+metadata:
+  name: multi-cont
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.26
+    ports:
+    - containerport: 80
+  - image: almalinux:9
+    name: almalinux
+    command: ["sleep", "300"]
