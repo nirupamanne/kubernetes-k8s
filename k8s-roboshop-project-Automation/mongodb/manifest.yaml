@@ -22,8 +22,8 @@ spec:
         tier: db
     spec:
       containers:
-      - name: nginx
-        image: nginx:1.26
+      - name: mongodb
+        image: joindevops/mongodb:1.0.0
         resources:
           requests:
             cpu: "100m"
