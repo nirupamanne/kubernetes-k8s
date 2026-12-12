@@ -9,7 +9,7 @@ spec:
   selector:
     matchLabels:
       app: nginx
-      purpose: Deployment
+      purpose: deployment
   template:
     metadata:
       labels:
