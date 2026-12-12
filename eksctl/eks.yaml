@@ -5,13 +5,20 @@ metadata:
   name: roboshop-dev
   region: us-east-1
 
+# managedNodeGroups:
+#   - name: roboshop-dev
+#     spot: true
+#     instanceTypes:
+#       - m5.large
+#       - m5a.large
+#       - c5.large
+#       - c5a.large
+#       - r5.large
+#     desiredCapacity: 2
+
 managedNodeGroups:
   - name: roboshop-dev
-    spot: true
-    instanceTypes:
-      - m5.large
-      - m5a.large
-      - c5.large
-      - c5a.large
-      - r5.large
+    instanceType: t3.small
     desiredCapacity: 2
+    minSize: 2
+    maxSize: 2
