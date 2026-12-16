@@ -11,7 +11,7 @@ spec:
     driver: ebs.csi.aws.com
     fsType: ext4
     #volumeHandle: vol-091abe7fc11f02de2
-    volumeHandle: vol-0bc0dd16724311228
+    volumeHandle: vol-0f188aeb570024861
   nodeAffinity:
     required:
       nodeSelectorTerms:
@@ -19,4 +19,4 @@ spec:
             - key: topology.kubernetes.io/zone
               operator: In
               values:
-                - us-east-1b
+                - us-east-1f
