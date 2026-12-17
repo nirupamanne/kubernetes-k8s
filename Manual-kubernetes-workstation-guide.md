@@ -20,6 +20,7 @@ Create EKS Cluster using eksctl
 EKS Cluster with EC2 Worker Nodes
 
 ---
+<img width="960" height="564" alt="2026-12-10" src="https://github.com/user-attachments/assets/7f966fe2-3f03-4a7a-86ff-25156ff4a120" />
 
 ## 2. Create an EC2 Instance
 
