@@ -1,0 +1,73 @@
+# apiVersion: v1
+# kind: Secret
+# metadata:
+#   name: shipping
+#   namespace: roboshop
+# type: Opaque
+# data:
+#   DB_USER: "c2hpcHBpbmc="
+#   DB_PASSWORD: "Um9ib1Nob3BAMQo=="
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shipping
+  namespace: roboshop
+data:
+  CART_ENDPOINT: "cart:8080"
+  DB_HOST: "mysql"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shipping
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: shipping
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      project: roboshop
+      component: shipping
+      tier: backend
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: shipping
+        tier: backend
+    spec:
+      containers:
+      - name: shipping
+        image: joindevops/shipping:1.0.0
+        envFrom:
+        - configMapRef:
+            name: shipping
+        # - secretRef:
+        #     name: shipping
+        # resources:
+        #   requests:
+        #     cpu: "50m"
+        #     memory: "128Mi"
+        #   limits:
+        #     cpu: "75m"
+        #     memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shipping
+  namespace: roboshop
+spec:
+  # this service will go and find the pods with below selector labels
+  selector:
+    project: roboshop
+    component: shipping
+    tier: backend
+  ports:
+  - protocol: TCP
+    port: 8080 # service port
+    targetPort: 8080 # container port
