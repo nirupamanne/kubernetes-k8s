@@ -1,0 +1,85 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: rabbitmq
+  namespace: roboshop
+type: Opaque
+data:
+  RABBITMQ_DEFAULT_USER: cm9ib3Nob3AK
+  RABBITMQ_DEFAULT_PASS: cm9ib3Nob3AxMjMK
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq-headless
+  namespace: roboshop
+spec:
+  clusterIP: None # This is headless service
+  selector:
+    project: roboshop
+    component: rabbitmq
+    tier: db
+  ports:
+    - protocol: TCP
+      port: 5672 # service port
+      targetPort: 5672 # container port
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: rabbitmq
+  namespace: roboshop
+spec:
+  selector:
+    matchLabels:
+      project: roboshop
+      component: rabbitmq
+      tier: db
+  serviceName: "rabbitmq-headless"
+  replicas: 1
+  # pod definition
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        component: rabbitmq
+        tier: db
+    spec:
+      containers:
+      - name: rabbitmq
+        image: rabbitmq:3.13
+        envFrom:
+        - secretRef:
+            name: rabbitmq
+        ports:
+        - containerPort: 5672
+          name: web
+        volumeMounts:
+        - name: rabbitmq-data
+          mountPath: /var/lib/rabbitmq # rabbitmq database directory
+  # PVC
+  volumeClaimTemplates:
+  - metadata:
+      name: rabbitmq-data
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: "roboshop-ebs"
+      resources:
+        requests:
+          storage: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+  namespace: roboshop
+spec:
+  # this service will go and find the pods with below selector labels
+  selector:
+    project: roboshop
+    component: rabbitmq
+    tier: db
+  ports:
+  - protocol: TCP
+    port: 5672 # service port
+    targetPort: 5672 # container port
