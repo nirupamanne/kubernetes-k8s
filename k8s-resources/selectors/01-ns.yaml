@@ -9,5 +9,5 @@ spec:
     ports:
   - containerPort: 80
   nodeSelector:
-    project: roboshop
-    
+    project: amazon
+    #topology.kubernetes.io/zone: us-east-1c
