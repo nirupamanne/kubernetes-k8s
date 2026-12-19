@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: na-1
+spec:
+  affinity:
+    nodeAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 1
+        preference:
+          matchExpressions:
+          - key: project
+            operator: In
+            values:
+            - roboshop
+          - key: topology.kubernetes.io/zone
+            operator: In
+            values:
+            - us-east-1a
+      - weight: 10
+        preference:
+          matchExpressions:
+          # - key: project
+          #   operator: In
+          #   values:
+          #   - roboshop
+          - key: project
+            operator: In
+            values:
+            - "amazon"
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: topology.kubernetes.io/zone
+            operator: In # OR condition
+            values:
+            - us-east-1a
+            - us-east-1b
+  containers:
+  - name: nginx
+    image: nginx:1.26
+    ports:
+    - containerPort: 80
