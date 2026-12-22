@@ -10,6 +10,21 @@ rules:
 # This is completely read only access
 #kubectl get pods, kubectl
 ---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: roboshop
+  name: roboshop-trainee
+rules:
+- apiGroups: [""] # "" indicates the core API group
+  resources: ["pods", "services", "configmaps"]
+  verbs: ["get", "watch", "list"]
+
+- apiGroups: ["apps"] # "" indicates the core API group
+  resources: ["deployments"]
+  verbs: ["get", "watch", "list"]
+
+
 # apiVersion: rbac.authorization.k8s.io/v1
 # kind: Role
 # metadata:
