@@ -10,9 +10,9 @@ data:
       - system:bootstrappers
       - system:nodes
       username: system:node:{{EC2PrivateDNSName}}
-  mapUsers: |
-    - userarn: arn:aws:iam::476799888718:user/ramesh
-      username: ramesh
+  # mapUsers: |
+  #   - userarn: arn:aws:iam::476799888718:user/ramesh
+  #     username: ramesh
 
 
 
