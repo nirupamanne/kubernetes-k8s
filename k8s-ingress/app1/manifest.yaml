@@ -43,7 +43,8 @@ metadata:
   annotations:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS": 443}]'
-    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:160885265516:certificate/ba31fad4-58fe-4b63-a893-03a6ae9e8647
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:476799888718:certificate/38331dcf-2b1b-4477-b5d4-5f45bd0a0ed8
+    #alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:160885265516:certificate/ba31fad4-58fe-4b63-a893-03a6ae9e8647
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/tags: Environment=dev,Project=roboshop
     alb.ingress.kubernetes.io/group.name: roboshop
