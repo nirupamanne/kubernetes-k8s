@@ -52,7 +52,7 @@ metadata:
 spec:
   ingressClassName: alb
   rules:
-  - host: "app1.daws92s.store" # Rule
+  - host: "app1.nirupadevops.online" # Rule
     http: # Listener
       paths:
       - pathType: Prefix
