@@ -53,8 +53,7 @@ resource "terraform_data" "cluster_delete" {
     when = destroy
     inline = [
       # same file used for create; if this fails, destroy stops and the workstation is kept
-      #"eksctl delete cluster -f ${self.input.eks_yaml} --disable-nodegroup-eviction --wait",
-      "if aws eks describe-cluster --name roboshop-dev --region us-east-1 >/dev/null 2>&1; then eksctl delete cluster -f ${self.input.eks_yaml} --disable-nodegroup-eviction --wait; else echo 'EKS cluster roboshop-dev is already deleted. Skipping.'; fi"
+      "eksctl delete cluster -f ${self.input.eks_yaml} --disable-nodegroup-eviction --wait",
     ]
 
     connection {
@@ -97,7 +96,7 @@ resource "terraform_data" "cluster_create" {
       "aws configure set aws_secret_access_key ${local.aws_secret_key}",
       "aws configure set region us-east-1",
       "aws sts get-caller-identity",
-      "eksctl version && kubectl version --client",
+      "eksctl version && kubectl version --client && k9s version --short && command -v kubens",
       "eksctl create cluster -f ${local.eks_yaml}",
       "kubectl get nodes",
     ]
