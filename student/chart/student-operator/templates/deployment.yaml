@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: 1                # no leader election, so keep it 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+    spec:
+      serviceAccountName: {{ .Release.Name }}
+      containers:
+        - name: operator
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: POD_QUOTA
+              value: {{ .Values.quota.pods | quote }}
+            - name: LB_QUOTA
+              value: {{ .Values.quota.loadBalancers | quote }}
+            - name: INTERVAL
+              value: {{ .Values.interval | quote }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

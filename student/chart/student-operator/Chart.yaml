@@ -1,0 +1,6 @@
+apiVersion: v2
+name: student-operator
+description: Creates a namespace, quota, limit range and admin access for each Student
+type: application
+version: 0.2.0        # chart version
+appVersion: "v2"      # operator image version

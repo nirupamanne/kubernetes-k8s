@@ -1,0 +1,19 @@
+image:
+  repository: joindevops/student-operator
+  tag: "0.1.0"             # empty = appVersion from Chart.yaml
+  pullPolicy: IfNotPresent
+
+# Applied to every student namespace
+quota:
+  pods: 5
+  loadBalancers: 0
+
+# Seconds between reconcile loops
+interval: 10
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
