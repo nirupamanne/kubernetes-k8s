@@ -245,3 +245,17 @@ aws iam list-policy-versions --policy-arn arn:aws:iam::$ACCOUNT:policy/AWSLoadBa
 aws iam delete-policy-version --version-id v1 \
   --policy-arn arn:aws:iam::$ACCOUNT:policy/AWSLoadBalancerControllerIAMPolicy
 ```
+
+### Verification
+```bash
+kubectl apply -f platform/01-gateway-class.yaml
+kubectl get gatewayclass
+kubectl apply -f platform/02-alb-config.yaml
+kubectl apply -f platform/03-gateway.yaml
+kubectl get gateway -n roboshop
+kubectl apply -f platform/04-http-https.yaml
+kubectl apply -f 05-app1.yaml
+r53 records *.nirupadevops.online/
+https://app1.nirupadevops.online/ - Hi, I am from APP-1
+https://app2.nirupadevops.online/ - Hi, I am from APP-2
+```
