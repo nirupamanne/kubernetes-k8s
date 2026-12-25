@@ -1,0 +1,17 @@
+# Without a route on the http listener, the controller does not create port 80 on the ALB
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: http-to-https
+  namespace: roboshop
+spec:
+  parentRefs:
+  - name: roboshop
+    sectionName: http
+  rules:
+  - filters:
+    - type: RequestRedirect
+      requestRedirect:
+        scheme: https
+        port: 443
+        statusCode: 301

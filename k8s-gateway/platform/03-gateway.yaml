@@ -1,0 +1,27 @@
+# One Gateway = one ALB
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: roboshop
+  namespace: roboshop
+spec:
+  gatewayClassName: aws-alb
+  infrastructure:
+    parametersRef:
+      group: gateway.k8s.aws
+      kind: LoadBalancerConfiguration
+      name: roboshop-alb
+  listeners:
+  - name: http
+    port: 80
+    protocol: HTTP
+    allowedRoutes:
+      namespaces:
+        from: Same # only the platform team can use port 80
+  - name: https
+    port: 443
+    protocol: HTTPS
+    hostname: "*.nirupadevops.online" # eks search for this certificate in ACM
+    allowedRoutes:
+      namespaces:
+        from: Same

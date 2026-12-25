@@ -1,0 +1,14 @@
+# ALB and listener settings that were Ingress annotations are now here, only once
+apiVersion: gateway.k8s.aws/v1
+kind: LoadBalancerConfiguration
+metadata:
+  name: roboshop-alb
+  namespace: roboshop
+spec:
+  scheme: internet-facing        # ALB setting
+  listenerConfigurations:        # listener settings
+  - protocolPort: HTTPS:443      # must match the Gateway listener
+    sslPolicy: ELBSecurityPolicy-TLS13-1-2-2021-06
+  tags:
+    Project: roboshop
+    Environment: dev
